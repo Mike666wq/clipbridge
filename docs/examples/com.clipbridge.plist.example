@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Generic macOS LaunchAgent template for clipbridge.
+
+  Replace every __PLACEHOLDER__:
+    __INSTALL_DIR__  absolute path of the cloned clipbridge repository
+    __PYTHON__       absolute path of a python3 interpreter (stdlib only)
+    __HOME__         your home directory (no ~ or $HOME in plist paths)
+    __REMOTE__       SSH host alias or user@host for the Ubuntu machine
+
+  Label: use a reverse-DNS label you own, e.g. local.clipbridge.
+  Install:
+    cp this file ~/Library/LaunchAgents/local.clipbridge.plist
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.clipbridge.plist
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.clipbridge</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>__PYTHON__</string>
+    <string>__INSTALL_DIR__/clipbridge.py</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>__INSTALL_DIR__</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>__HOME__</string>
+    <key>PATH</key>
+    <string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>CLIPBRIDGE_REMOTE</key>
+    <string>__REMOTE__</string>
+    <key>CLIPBRIDGE_POLL</key>
+    <string>0.6</string>
+    <key>CLIPBRIDGE_MAX_BYTES</key>
+    <string>1048576</string>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>5</integer>
+
+  <key>StandardOutPath</key>
+  <string>__INSTALL_DIR__/clipbridge.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>__INSTALL_DIR__/clipbridge.err.log</string>
+</dict>
+</plist>

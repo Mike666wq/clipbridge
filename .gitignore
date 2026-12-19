@@ -1,0 +1,13 @@
+# Runtime state and logs — never commit (may contain host details or timestamps)
+*.log
+*.log.1
+*.lock
+*.sock
+*.pyc
+__pycache__/
+.DS_Store
+
+# Local, machine-specific configuration
+.env
+*.local
+com.*.clipbridge.plist
